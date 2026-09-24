@@ -1,0 +1,20 @@
+[project]
+name = "p404"
+version = "0.1.0"
+description = "Overlay nearby coordinates and a city name on every image in input/."
+readme = "README.md"
+authors = [
+    { name = "Kauan Allyson", email = "kauanallysonrp@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.3",
+    "pillow>=12.3.0",
+]
+
+[project.scripts]
+p404 = "p404:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
