@@ -11,7 +11,7 @@ uv sync
 ## Usage
 
 ```sh
-uv run p404 --lat -6.09 --lon -39.45 --city "Sobral" --radius 10 --seed 123
+uv run p404 --lat 6.7 --lon -4.20 --city "Sobral-CE" --radius 10
 ```
 
 Run `uv run p404 --help` for all options (`--input` and `--output` override the default directories).
