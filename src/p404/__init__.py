@@ -49,7 +49,23 @@ def generate_coordinates(count: int, lat0: float, lon0: float, radius: float) ->
 
 
 def default_font_path() -> str:
-    return os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "Roboto-Regular.ttf")
+    """Return the path to the installed Roboto font; raise if it is not installed."""
+    home = os.path.expanduser("~")
+    font_dirs = [
+        os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"),
+        os.path.join(home, "Library", "Fonts"),
+        "/Library/Fonts",
+        os.path.join(home, ".local", "share", "fonts"),
+        "/usr/share/fonts/truetype/roboto",
+    ]
+    # The variable font's default instance is Regular.
+    roboto_names = ["Roboto-Regular.ttf", "Roboto-VariableFont_wdth,wght.ttf"]
+    for name in roboto_names:
+        for font_dir in font_dirs:
+            path = os.path.join(font_dir, name)
+            if os.path.isfile(path):
+                return path
+    raise FileNotFoundError("Roboto font not found; install Roboto-Regular.ttf")
 
 
 def load_image(path: str) -> Image.Image:
